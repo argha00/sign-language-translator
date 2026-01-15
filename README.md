@@ -22,3 +22,23 @@ Python · Flask · MediaPipe · OpenCV · Machine Learning · MongoDB · HTML ·
 ```bash
 pip install -r requirements.txt
 python app.py
+## 📁 Project Structure
+
+sign-language-translator/
+│
+├── backend/
+│ ├── app.py
+│ ├── models/
+│ │ └── gesture_model.pkl
+│ ├── templates/
+│ │ ├── login.html
+│ │ ├── register.html
+│ │ ├── index.html
+│ │ └── translate.html
+│ ├── static/
+│ │ └── css/style.css
+│ ├── requirements.txt
+│ └── .env
+│
+├── README.md
+└── .gitignore
