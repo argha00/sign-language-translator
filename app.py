@@ -6,12 +6,12 @@ import mediapipe as mp
 import numpy as np
 import pickle
 
-# ================= FLASK APP =================
+
 app = Flask(__name__)
 app.secret_key = "supersecretkey"
 
-# ================= MONGODB =================
-# 🔴 CHANGE ONLY PASSWORD
+
+
 MONGO_URI = "mongodb+srv://slt_user:0RPlvDFvSN6WAbNm@cluster0.7xflr3f.mongodb.net/?retryWrites=true&w=majority"
 
 client = MongoClient(MONGO_URI)
@@ -20,11 +20,11 @@ users_col = db["users"]
 
 print("✅ MongoDB Connected")
 
-# ================= LOAD MODEL =================
+
 model = pickle.load(open("models/gesture_model.pkl", "rb"))
 print("✅ Gesture model loaded")
 
-# ================= MEDIAPIPE =================
+
 mp_hands = mp.solutions.hands
 mp_draw = mp.solutions.drawing_utils
 
@@ -35,10 +35,10 @@ hands = mp_hands.Hands(
     min_tracking_confidence=0.7
 )
 
-# ================= CAMERA =================
+
 camera = cv2.VideoCapture(0)
 
-# ================= VIDEO STREAM =================
+
 def generate_frames():
     while True:
         success, frame = camera.read()
@@ -59,7 +59,7 @@ def generate_frames():
                     mp_hands.HAND_CONNECTIONS
                 )
 
-                # 🔥 FEATURE EXTRACTION (MATCH TRAINING)
+                
                 data = []
                 for lm in hand_landmarks.landmark:
                     data.extend([lm.x, lm.y, lm.z])   # 63 FEATURES
@@ -86,7 +86,7 @@ def generate_frames():
             b"Content-Type: image/jpeg\r\n\r\n" + frame + b"\r\n"
         )
 
-# ================= ROUTES =================
+
 
 @app.route("/", methods=["GET", "POST"])
 def login():
