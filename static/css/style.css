@@ -1,0 +1,41 @@
+body.auth-body {
+  background: #0b132b;
+  font-family: Arial;
+}
+
+.auth-container {
+  background: #1c2541;
+  color: white;
+  width: 360px;
+  padding: 30px;
+  margin: 100px auto;
+  border-radius: 12px;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: none;
+}
+
+button, .btn {
+  background: #5bc0be;
+  color: black;
+  padding: 10px;
+  width: 100%;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn.danger {
+  background: #f25f5c;
+  color: white;
+}
+
+.error {
+  color: #ff6b6b;
+}

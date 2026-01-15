@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+  <h2>Dashboard 👋</h2>
+  <p>Welcome, <b>{{ user }}</b></p>
+
+  <a class="btn" href="{{ url_for('translate') }}">Start Translation</a>
+  <br><br>
+  <a class="btn danger" href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+</body>
+</html>
